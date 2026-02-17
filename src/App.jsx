@@ -10,10 +10,15 @@ export default function App() {
 
   const handleFormChange = (e) => {
     console.log("updated name: ", e.target.name);
-    console.log("updated value: ", e.target.value);
+    console.log(
+      "updated value: ",
+      e.target.type === "checkbox" ? e.target.checked : e.target.value,
+    );
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]:
+        e.target.type === "checkbox" ? e.target.checked : e.target.value,
     });
   };
 
@@ -22,6 +27,7 @@ export default function App() {
       <div>
         <label htmlFor="author">Author</label>
         <input
+          id="author"
           value={formData.author}
           onChange={handleFormChange}
           name="author"
@@ -31,6 +37,7 @@ export default function App() {
       <div>
         <label htmlFor="title">Title</label>
         <input
+          id="title"
           value={formData.title}
           onChange={handleFormChange}
           name="title"
@@ -40,6 +47,7 @@ export default function App() {
       <div>
         <label htmlFor="body">Body</label>
         <input
+          id="body"
           value={formData.body}
           onChange={handleFormChange}
           name="body"
@@ -48,12 +56,13 @@ export default function App() {
       </div>
       <div>
         <input
+          id="public"
           checked={formData.public}
           onChange={handleFormChange}
-          name="public-check"
+          name="public"
           type="checkbox"
         />
-        <label htmlFor="public-check">Rendi il post pubblico</label>
+        <label htmlFor="public">Rendi il post pubblico</label>
       </div>
     </>
   );
