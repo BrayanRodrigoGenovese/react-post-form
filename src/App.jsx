@@ -19,24 +19,33 @@ export default function App() {
 
   return (
     <>
-      <input
-        value={formData.author}
-        onChange={handleFormChange}
-        name="author"
-        type="text"
-      />
-      <input
-        value={formData.title}
-        onChange={handleFormChange}
-        name="title"
-        type="text"
-      />
-      <input
-        value={formData.body}
-        onChange={handleFormChange}
-        name="body"
-        type="text"
-      />
+      <div>
+        <label htmlFor="author">Author</label>
+        <input
+          value={formData.author}
+          onChange={handleFormChange}
+          name="author"
+          type="text"
+        />
+      </div>
+      <div>
+        <label htmlFor="title">Title</label>
+        <input
+          value={formData.title}
+          onChange={handleFormChange}
+          name="title"
+          type="text"
+        />
+      </div>
+      <div>
+        <label htmlFor="body">Body</label>
+        <input
+          value={formData.body}
+          onChange={handleFormChange}
+          name="body"
+          type="text"
+        />
+      </div>
     </>
   );
 }
