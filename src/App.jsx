@@ -9,12 +9,6 @@ export default function App() {
   });
 
   const handleFormChange = (e) => {
-    console.log("updated name: ", e.target.name);
-    console.log(
-      "updated value: ",
-      e.target.type === "checkbox" ? e.target.checked : e.target.value,
-    );
-
     setFormData({
       ...formData,
       [e.target.name]:
@@ -52,7 +46,7 @@ export default function App() {
         </div>
         <div>
           <label htmlFor="body">Body</label>
-          <input
+          <textarea
             id="body"
             value={formData.body}
             onChange={handleFormChange}
