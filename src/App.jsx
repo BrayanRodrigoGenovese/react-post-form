@@ -9,6 +9,8 @@ export default function App() {
     public: false,
   });
 
+  const [isSending, setIsSending] = useState(false);
+
   const handleFormChange = (e) => {
     setFormData({
       ...formData,
@@ -18,12 +20,13 @@ export default function App() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    setIsSending(true);
     axios
       .post("https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts", formData)
       .then((response) => {
         console.log("Post sent successfully!");
         console.table(response.data);
+        setIsSending(false);
       });
   };
 
@@ -70,7 +73,9 @@ export default function App() {
           />
           <label htmlFor="public">Make the post public</label>
         </div>
-        <button type="submit">Post</button>
+        <button type="submit" disabled={isSending}>
+          Post
+        </button>
       </form>
     </>
   );
