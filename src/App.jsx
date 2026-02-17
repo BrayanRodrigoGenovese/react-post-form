@@ -46,6 +46,15 @@ export default function App() {
           type="text"
         />
       </div>
+      <div>
+        <input
+          checked={formData.public}
+          onChange={handleFormChange}
+          name="public-check"
+          type="checkbox"
+        />
+        <label htmlFor="public-check">Rendi il post pubblico</label>
+      </div>
     </>
   );
 }
