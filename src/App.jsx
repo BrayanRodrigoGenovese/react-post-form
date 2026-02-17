@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 
 export default function App() {
   const [formData, setFormData] = useState({
@@ -18,7 +19,12 @@ export default function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.table(formData);
+    axios
+      .post("https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts", formData)
+      .then((response) => {
+        console.log("Post sent successfully!");
+        console.table(response.data);
+      });
   };
 
   return (
